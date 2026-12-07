@@ -429,30 +429,50 @@ class MainWindow(QMainWindow):
             return
         self.updates = found
         n = sum(1 for u in found if u["type"] == "auto")
+        app = next((u for u in found if u["type"] == "app"), None)
         self.update_btn.setVisible(bool(found))
         self.update_btn.setText(f"⬆  Mises à jour ({len(found)})")
-        if n:
+        if app:
+            self.status_lbl.setText(f"✨ Nouvelle version {app['nouveau']} de l'Améliorateur MP3 disponible — "
+                                    "bouton ⬆ Mises à jour en haut.")
+        elif n:
             self.status_lbl.setText(f"{n} mise(s) à jour disponible(s) — rien n'est installé sans votre accord.")
 
     def open_updates(self):
         from app import mises_a_jour as MAJ
         if not self.updates:
             return
+        app = next((u for u in self.updates if u["type"] == "app"), None)
         auto = [u for u in self.updates if u["type"] == "auto"]
+        outils = [u for u in self.updates if u["type"] != "app"]
         lines = "".join(f"<li><b>{u['nom']}</b> : {u['actuel']} → {u['nouveau']}"
-                        f"{'' if u['type'] == 'auto' else ' <i>(' + u['note'] + ')</i>'}</li>" for u in self.updates)
+                        f"{'' if u['type'] == 'auto' else ' <i>(' + u['note'] + ')</i>'}</li>" for u in outils)
+        text = ""
+        if app:
+            text += (f"<p><b>✨ Nouvelle version de l'Améliorateur MP3 : {app['actuel']} → {app['nouveau']}</b></p>"
+                     "<p>« Télécharger la nouvelle version » ouvre la page de téléchargement. Lancez le nouvel "
+                     "installateur : l'application est mise à jour en gardant vos réglages et vos projets.</p>")
+        if outils:
+            text += (("<p>Outils employés par l'application :</p>" if app else "") + "<ul>" + lines + "</ul>"
+                     + ("<p>Mise à jour <b>sûre</b> : l'application se ferme, le son produit est mesuré avant et après ; "
+                        "s'il change ou si un contrôle échoue, tout est remis comme avant. Puis l'application se "
+                        "rouvre (1 à 3 min).</p>" if auto else
+                        "<p>Ces éléments seront intégrés, après vérification, à la prochaine version de "
+                        "l'installateur.</p>"))
         box = QMessageBox(self)
         box.setWindowTitle("Mises à jour disponibles")
         box.setTextFormat(Qt.RichText)
-        box.setText("<ul>" + lines + "</ul>"
-                    + ("<p>Mise à jour <b>sûre</b> : l'application se ferme, le son produit est mesuré avant et après ; "
-                       "s'il change ou si un contrôle échoue, tout est remis comme avant. Puis l'application se "
-                       "rouvre (1 à 3 min).</p>" if auto else
-                       "<p>Ces éléments seront intégrés, après vérification, à la prochaine version de l'installateur."
-                       "</p>"))
-        go = box.addButton("Mettre à jour en sécurité", QMessageBox.AcceptRole) if auto else None
+        box.setText(text)
+        dl = box.addButton("📥 Télécharger la nouvelle version", QMessageBox.ActionRole) if app else None
+        go = box.addButton("Mettre à jour les outils en sécurité" if app else "Mettre à jour en sécurité",
+                           QMessageBox.AcceptRole) if auto else None
         box.addButton("Plus tard", QMessageBox.RejectRole)
         box.exec()
+        if dl is not None and box.clickedButton() is dl:
+            from PySide6.QtGui import QDesktopServices
+            from PySide6.QtCore import QUrl
+            QDesktopServices.openUrl(QUrl(app["url"]))
+            return
         if go is not None and box.clickedButton() is go:
             if self.close():
                 MAJ.lancer_assistant(auto)

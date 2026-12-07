@@ -1,4 +1,4 @@
-﻿# Améliorateur MP3
+# Améliorateur MP3
 
 Application Windows 10/11 pour **améliorer** des morceaux (son plus large et plus vivant grâce à
 l'IA) et les **retravailler** dans un petit studio : couper, assembler, ajouter des sons ou sa voix,
@@ -50,7 +50,11 @@ Programme non signé : si Windows affiche « Windows a protégé votre ordinateu
 
 **Fabriquer les installateurs depuis le code** : **`Partager.bat`** → choix **1** (dossier hors ligne complet,
 ~8,5 Go) ou **2** (`Installer_AmeliorateurMP3.exe`, ~360 Ko) ; `outils\creer_publication.ps1` produit les
-fichiers de la page Releases (découpés à moins de 2 Go).
+fichiers de la page Releases (découpés à moins de 2 Go ; `-CodeSeulement` si les paquets n'ont pas changé).
+
+**Publier une nouvelle version** : augmenter `VERSION` dans `app/__init__.py` (ex. `1.1.0`), refaire les fichiers,
+puis créer la version `v1.1.0` sur GitHub avec ces fichiers. Les applications déjà installées la signalent
+d'elles-mêmes (au plus une fois par semaine, si Internet est disponible).
 
 **Mises à jour** : si le PC a Internet, l'appli vérifie au plus une fois par semaine les nouvelles versions de
 ses outils (bibliothèques, FFmpeg). Rien n'est installé sans accord ; le son produit est mesuré avant/après et
@@ -163,7 +167,7 @@ Bouton **❓ Aide** en haut à droite, ou touche **F1** (ouvre directement le su
 
 ## Tester
 
-**`Tester.bat`** lance 135 contrôles (fonctionnalités, interface, stabilité, efficacité) et ouvre
+**`Tester.bat`** lance 136 contrôles (fonctionnalités, interface, stabilité, efficacité) et ouvre
 un rapport. Le plan de test complet, y compris les vérifications à l'écoute et sur d'autres PC,
 est dans **[PLAN_DE_TEST.md](PLAN_DE_TEST.md)**.
 

@@ -7,7 +7,8 @@
 #   SHA256SUMS.txt                           empreintes pour vérifier les téléchargements
 param([string]$HorsLigne = (Join-Path ([Environment]::GetFolderPath("Desktop")) "AmeliorateurMP3_HorsLigne"),
       [string]$Sortie = (Join-Path ([Environment]::GetFolderPath("Desktop")) "AmeliorateurMP3_Publication"),
-      [long]$Taille = 1900000000)
+      [long]$Taille = 1900000000,
+      [switch]$CodeSeulement)   # ne refait pas les packs de carte graphique (inchangés quand seul le code change)
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
@@ -63,7 +64,7 @@ New-Zip (Join-Path $Sortie "AmeliorateurMP3_HorsLigne.zip") $files ([IO.Compress
 if ((Get-Item (Join-Path $Sortie "AmeliorateurMP3_HorsLigne.zip")).Length -gt $Taille) { throw "base trop grosse pour GitHub" }
 
 Write-Host "3/4 Packs de carte graphique..."
-foreach ($k in $Packs.Keys) {
+foreach ($k in $(if ($CodeSeulement) { @() } else { $Packs.Keys })) {
     $dir = Join-Path $HorsLigne "donnees\roues\$($Packs[$k])"
     Get-ChildItem $Sortie -Filter "AmeliorateurMP3_Pack_$k.zip*" | Remove-Item -Force
     $files = @(Get-ChildItem $dir -Recurse -File | Where-Object { $_.Name -ne "pack_complet.txt" } |

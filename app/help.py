@@ -292,8 +292,12 @@ TOPICS = [
      + _tip("Exemple mesuré : sur une Radeon 780M intégrée, la séparation passe par DirectML (même son, 1,4× plus "
             "rapide) et la restauration reste sur le processeur (mémoire de la carte insuffisante).")),
     ("mises_a_jour", "Votre PC", "Mises à jour des outils",
-     "<p>Si le PC a Internet, l'application vérifie au plus une fois par semaine s'il existe des versions plus "
-     "récentes des outils qu'elle emploie. Sans Internet, rien ne se passe : elle fonctionne telle qu'installée.</p>"
+     "<p>Si le PC a Internet, l'application vérifie au plus une fois par semaine s'il existe une <b>nouvelle "
+     "version de l'Améliorateur MP3</b> (page GitHub du projet) ou des versions plus récentes des outils qu'elle "
+     "emploie. Sans Internet, rien ne se passe : elle fonctionne telle qu'installée.</p>"
+     "<p><b>Nouvelle version de l'application</b> : « 📥 Télécharger la nouvelle version » ouvre la page de "
+     "téléchargement ; lancez le nouvel installateur, il met l'application à jour en gardant vos réglages et "
+     "vos projets. Votre version est indiquée dans ⚙ Paramètres.</p>"
      "<p>Si des mises à jour existent, un bouton <b>⬆ Mises à jour</b> apparaît en haut. <b>Rien n'est installé "
      "sans votre accord.</b> En cas d'accord : l'application se ferme, le son qu'elle produit est mesuré avant et "
      "après ; s'il change ou si un contrôle échoue, tout est remis comme avant automatiquement.</p>"

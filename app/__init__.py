@@ -6,6 +6,9 @@ utilisés depuis ce dossier et l'application ne contacte jamais Internet pour le
 import os
 from pathlib import Path
 
+VERSION = "1.0.0"                           # à augmenter à chaque publication (étiquette GitHub « v1.0.0 »)
+DEPOT = "mathd47-rgb/AmeliorateurMP3"        # page GitHub où sont publiées les nouvelles versions
+
 ROOT = Path(__file__).resolve().parent.parent
 MODELES = ROOT / "modeles"
 

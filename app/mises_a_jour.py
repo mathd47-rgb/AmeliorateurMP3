@@ -2,6 +2,8 @@
 
 - Recherche : seulement si Internet est disponible (sinon rien ne se passe), au plus une fois par semaine, en
   arrière-plan. Rien n'est jamais installé sans l'accord de l'utilisateur.
+- Nouvelle version de l'application (page GitHub du projet) : signalée, avec un bouton qui ouvre la page de
+  téléchargement ; le nouvel installateur met à jour en gardant réglages et projets.
 - Outils mis à jour automatiquement sur demande : bibliothèques audio et d'interface, FFmpeg.
 - Outils signalés seulement : moteur d'IA PyTorch (lié à la carte graphique et testé à l'installation : il est
   renouvelé avec une nouvelle version de l'installateur) et modèles d'IA (fichiers vérifiés par empreinte).
@@ -67,9 +69,31 @@ def ffmpeg_version() -> str:
         return ""
 
 
+def nouvelle_version() -> dict | None:
+    """Dernière version publiée sur GitHub, si elle est plus récente que celle installée."""
+    from . import DEPOT, VERSION
+    try:
+        rel = json.loads(_get(f"https://api.github.com/repos/{DEPOT}/releases/latest"))
+    except Exception:
+        return None
+    tag = str(rel.get("tag_name", ""))
+    if rel.get("draft") or rel.get("prerelease") or not re.search(r"\d", tag):
+        return None
+    if _ver_tuple(tag) <= _ver_tuple(VERSION):
+        return None
+    page = rel.get("html_url") or f"https://github.com/{DEPOT}/releases/latest"
+    if not page.startswith("https://github.com/"):
+        page = f"https://github.com/{DEPOT}/releases/latest"
+    return {"nom": "Améliorateur MP3", "actuel": VERSION, "nouveau": tag.lstrip("vV"), "type": "app",
+            "url": page, "note": "nouvelle version de l'application"}
+
+
 def rechercher() -> list[dict]:
-    """Liste des mises à jour disponibles : {nom, actuel, nouveau, type: 'auto'|'info', note}."""
+    """Liste des mises à jour disponibles : {nom, actuel, nouveau, type: 'app'|'auto'|'info', note}."""
     found = []
+    app = nouvelle_version()
+    if app:
+        found.append(app)
     for lib in LIBS:
         cur = _installed(lib)
         try:

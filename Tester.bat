@@ -1,5 +1,5 @@
 @echo off
-rem Lance le programme de test de l'Ameliorateur MP3 (135 controles, rapport HTML a la fin).
+rem Lance le programme de test de l'Ameliorateur MP3 (136 controles, rapport HTML a la fin).
 rem  - Double-clic : test rapide (~2 min) avec un morceau de synthese
 rem  - Glisser un MP3 sur ce fichier : test avec ce morceau
 chcp 65001 >nul

@@ -1972,6 +1972,36 @@ def main():
         online = MAJ.en_ligne()
         return f"hors ligne : silencieux · notification « {txt.strip()} » · Internet ici : {'oui' if online else 'non'}"
 
+    @check("Nouvelle version de l'application signalée (GitHub), jamais une ancienne")
+    def _():
+        import json as _json
+        import app as APP
+        from app import mises_a_jour as MAJ
+        real_get = MAJ._get
+        def fake(tag, draft=False):
+            return lambda *a, **k: _json.dumps({"tag_name": tag, "draft": draft, "prerelease": False,
+                                                "html_url": f"https://github.com/{APP.DEPOT}/releases/tag/{tag}"})
+        try:
+            MAJ._get = fake("v99.0.0")
+            new = MAJ.nouvelle_version()
+            MAJ._get = fake("v" + APP.VERSION)
+            same = MAJ.nouvelle_version()
+            MAJ._get = fake("v0.1.0")
+            old = MAJ.nouvelle_version()
+            MAJ._get = fake("v99.0.0", draft=True)
+            draft = MAJ.nouvelle_version()
+        finally:
+            MAJ._get = real_get
+        assert new and new["type"] == "app" and new["nouveau"] == "99.0.0", f"non détectée : {new}"
+        assert same is None and old is None and draft is None, "version égale, ancienne ou brouillon proposée"
+        w._on_updates([new])
+        pump(0.2)
+        shown, status = w.update_btn.isVisible(), w.status_lbl.text()
+        w.updates = []
+        w.update_btn.hide()
+        assert shown and "99.0.0" in status, f"pas de notification ({status})"
+        return f"version {APP.VERSION} → 99.0.0 signalée ; égale, ancienne et brouillon ignorées"
+
     # ------------------------------------------------------------------
     category("3g. Disposition adaptée à l'écran et aide")
     from PySide6.QtCore import QRect

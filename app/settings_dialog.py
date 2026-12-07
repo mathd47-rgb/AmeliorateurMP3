@@ -183,14 +183,16 @@ class SettingsDialog(QDialog):
         self.report.setChecked(H.settings().value("rapport_qualite", True, type=bool))
         form.addRow("", self.report)
 
-        self.maj = QCheckBox("Rechercher les mises à jour des outils au démarrage (si Internet est disponible)")
+        from app import VERSION
+        self.maj = QCheckBox("Rechercher les mises à jour de l'application et de ses outils au démarrage "
+                             "(si Internet est disponible)")
         self.maj.setToolTip("Une fois par semaine au plus. Rien n'est installé sans votre accord ; une mise à jour qui\n"
                             "changerait le son est automatiquement annulée.")
         self.maj.setChecked(H.get("maj/auto", True))
         maj_now = QPushButton("⬆  Rechercher maintenant")
         maj_now.clicked.connect(self._check_now)
         form.addRow("Mises à jour", self.maj)
-        form.addRow("", maj_now)
+        form.addRow(f"Version {VERSION}", maj_now)
         root.addLayout(form)
 
         note = QLabel("Les changements de calcul s'appliquent au prochain morceau ouvert ; "
