@@ -1,0 +1,18 @@
+# Environnement et fichiers produits par l'application (jamais publiés)
+.venv/
+__pycache__/
+*.pyc
+cache/
+data/
+tests/data/
+ffmpeg/
+modeles/
+roues/
+maj_sauvegarde/
+maj_plan.json
+journal.txt
+installation.log
+rapport_tests.html
+.installe
+*.amp
+.claude/
