@@ -7,6 +7,14 @@ aucun envoi de vos fichiers.
 
 *English summary [below](#english).*
 
+![Onglet Améliorer : l'IA sépare les instruments, chacun devient une bulle à placer dans l'espace](docs/captures/1_ameliorer.png)
+
+| 🎛 Studio : montage, voix, effets, mastering | 🥁 Composer : batterie, basse, mélodie, synthés |
+|---|---|
+| ![Onglet Studio](docs/captures/2_studio.png) | ![Onglet Composer](docs/captures/3_composer.png) |
+
+**[⬇ Télécharger la dernière version](../../releases/latest)** · gratuit · open source · tout se passe sur votre PC
+
 ## ⬇ Télécharger
 
 Page **[Releases](../../releases/latest)**, au choix :
